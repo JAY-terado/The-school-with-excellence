@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 217 91.2% 59.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+/* Custom Scrollbar utility in Tailwind CSS v4 */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  * {
+    border-color: rgba(226, 232, 240, 0.8);
+    /* slate-200 border default */
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 250ms;
+  }
+
+  .dark * {
+    border-color: rgba(30, 41, 59, 0.7);
+    /* slate-800 border default */
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-school-navy-950 dark:text-slate-100 font-sans antialiased overflow-x-hidden;
+  }
+}
+
+/* Premium radial gradient backgrounds */
+.mesh-grid {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(217, 145, 22, 0.04) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, rgba(67, 115, 174, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(217, 145, 22, 0.04) 0px, transparent 50%);
+}
+
+.dark .mesh-grid {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(217, 145, 22, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, rgba(67, 115, 174, 0.10) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(217, 145, 22, 0.06) 0px, transparent 50%);
+}
+
+/* Smooth glassmorphic classes */
+.glass-panel {
+  @apply bg-white/70 dark:bg-school-navy-900/60 backdrop-blur-md border border-slate-200/50 dark:border-slate-800/40;
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-school-navy-900/70 backdrop-blur-md border border-slate-200/40 dark:border-slate-800/30 shadow-sm hover:shadow-md transition-all duration-300;
+}
+
+/* Premium shadows */
+.glow-gold {
+  box-shadow: 0 0 25px -5px rgba(217, 145, 22, 0.25);
+}
+
+.glow-navy {
+  box-shadow: 0 0 25px -5px rgba(67, 115, 174, 0.25);
+}
