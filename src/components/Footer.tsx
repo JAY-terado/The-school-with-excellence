@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
               <img 
                 src={logoGold} 
                 alt="The School of Excellence Logo" 
-                className="h-14 w-auto" 
+                className="w-full h-auto md:w-3/4 lg:w-auto lg:h-14 object-contain object-left" 
               />
             </div>
 
@@ -96,23 +96,23 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Links Directories (4 cols) */}
-          <div className="lg:col-span-4 grid grid-cols-2 gap-4">
+          {/* Quick Links Directories (5 cols) */}
+          <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-6 lg:gap-4">
             
-            {/* Institution Directory */}
+            {/* Courses Directory */}
             <div className="space-y-4">
-              <h4 className="text-xs font-mono font-semibold uppercase tracking-widest text-slate-400">
-                Institution
+              <h4 className="text-xs font-display font-semibold uppercase tracking-widest text-slate-400">
+                Courses
               </h4>
-              <ul className="space-y-2.5 text-sm">
-                {['Home', 'Why Choose Us', 'About Us', 'Programmes', 'Admissions'].map((link) => (
+              <ul className="space-y-3 text-sm">
+                {['Primary Years Programme', 'Middle Years Programme', 'Diploma Programme'].map((link) => (
                   <li key={link}>
                     <button
                       onClick={() => {
-                        const id = link.toLowerCase().replace(/\s+/g, '-');
+                        const id = 'programmes';
                         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
                       }}
-                      className="hover:text-school-gold-450 hover:text-school-gold-450 hover:text-school-gold-400 transition-colors"
+                      className="text-slate-300 hover:text-school-gold-400 transition-colors text-left"
                     >
                       {link}
                     </button>
@@ -123,13 +123,29 @@ export const Footer: React.FC = () => {
 
             {/* Resources Directory */}
             <div className="space-y-4">
-              <h4 className="text-xs font-mono font-semibold uppercase tracking-widest text-slate-400">
-                Parent Portal
+              <h4 className="text-xs font-display font-semibold uppercase tracking-widest text-slate-400">
+                Resources
               </h4>
-              <ul className="space-y-2.5 text-sm">
-                {['Portal Login', 'Student Handbook', 'Safety Audits', 'Transport Routes', 'Contact Desk'].map((link) => (
+              <ul className="space-y-3 text-sm">
+                {['Smart classes', 'Library', 'Sports', 'Auditoriums and Halls'].map((link) => (
                   <li key={link}>
-                    <a href="#" className="hover:text-school-gold-400 transition-colors">
+                    <a href="#" className="text-slate-300 hover:text-school-gold-400 transition-colors">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* About Us Directory */}
+            <div className="space-y-4">
+              <h4 className="text-xs font-display font-semibold uppercase tracking-widest text-slate-400">
+                About Us
+              </h4>
+              <ul className="space-y-3 text-sm">
+                {['Contact', 'Help/Support', 'FAQ', 'Terms and Conditions'].map((link) => (
+                  <li key={link}>
+                    <a href="#" className="text-slate-300 hover:text-school-gold-400 transition-colors">
                       {link}
                     </a>
                   </li>
@@ -139,13 +155,13 @@ export const Footer: React.FC = () => {
 
           </div>
 
-          {/* Newsletter Box (4 cols) */}
-          <div className="lg:col-span-4 space-y-4">
+          {/* Newsletter Box (3 cols) */}
+          <div className="lg:col-span-3 space-y-4 md:col-span-2 lg:col-start-10">
             <h4 className="text-xs font-mono font-semibold uppercase tracking-widest text-slate-400">
               Stay Updated
             </h4>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Subscribe to our monthly newsletter for admissions schedules, pedagogy tips, and parenting workshops.
+              Subscribe to our monthly newsletter for admissions schedules and pedagogy tips.
             </p>
 
             <form onSubmit={handleSubscribe} className="flex relative items-center">
@@ -154,7 +170,7 @@ export const Footer: React.FC = () => {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter email address"
+                placeholder="Enter email"
                 className="w-full bg-school-navy-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-school-gold-500 transition-all duration-200"
               />
               <button
@@ -165,7 +181,7 @@ export const Footer: React.FC = () => {
               </button>
             </form>
             {subscribed && (
-              <p className="text-xs text-emerald-400 pl-1">Thank you! Subscribed successfully.</p>
+              <p className="text-xs text-emerald-400 pl-1">Subscribed successfully.</p>
             )}
           </div>
 
