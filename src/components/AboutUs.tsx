@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, Target, Compass, Users, CheckCircle } from 'lucide-react';
-import { Card } from './ui/Card';
 
 export const AboutUs: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'philosophy' | 'vision' | 'mission' | 'who'>('philosophy');
@@ -70,7 +69,7 @@ export const AboutUs: React.FC = () => {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <p className="text-sm font-mono font-semibold uppercase tracking-wider text-school-gold-450 text-school-gold-400">
+          <p className="text-sm font-mono font-semibold uppercase tracking-wider text-school-gold-400">
             About Our Institution
           </p>
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
@@ -106,7 +105,7 @@ export const AboutUs: React.FC = () => {
 
           {/* Right Column: Tab Content */}
           <div className="lg:col-span-8">
-            <Card className="bg-school-navy-950/50 border border-slate-800/60 p-8 sm:p-10 rounded-3xl min-h-[400px] flex flex-col justify-between">
+            <div className="bg-[#121b2e] border border-slate-800/60 p-8 sm:p-10 rounded-3xl min-h-[400px] flex flex-col justify-between shadow-lg">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab}
@@ -142,13 +141,13 @@ export const AboutUs: React.FC = () => {
                     {content[activeTab].bullets.map((bullet, index) => (
                       <div key={index} className="flex items-start space-x-3">
                         <CheckCircle className="w-5 h-5 text-school-gold-500 flex-shrink-0 mt-0.5" />
-                        <span className="text-slate-350 text-sm leading-relaxed">{bullet}</span>
+                        <span className="text-slate-300 text-sm leading-relaxed">{bullet}</span>
                       </div>
                     ))}
                   </div>
                 </motion.div>
               </AnimatePresence>
-            </Card>
+            </div>
           </div>
 
         </div>
