@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, Mail, MapPin, CheckCircle, Send, Sparkles } from 'lucide-react';
+import { Phone, Mail, MapPin, CheckCircle, Send } from 'lucide-react';
 import counselorImg from '../assets/admissions_counselor.png';
 
 export const ContactUs: React.FC = () => {
